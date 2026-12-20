@@ -1,0 +1,44 @@
+/* Écran Caisse : classes préfixées ca-, couleurs prises dans les variables. */
+.talon.ton-rouge .qui { color: var(--rouge); }
+.talon.ton-ambre .qui { color: var(--ambre); }
+.ca-jours { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ca-nav { display: inline-flex; gap: 8px; }
+
+.ca-fond { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: end; margin: 18px 0 10px; }
+.ca-fond .champ { flex: 0 0 150px; }
+.ca-fond .champ { margin: 0; }
+.ca-fond .compte { width: 100%; }
+.ca-fond p { flex: 1 0 100%; font-size: 14px; }
+.ca-table { margin-top: 6px; }
+.ca-table th:nth-child(n + 2), .ca-table td:nth-child(n + 2) { text-align: right; }
+.ca-table td:nth-child(3) { width: 1%; }
+.ca-table td:last-child { width: 110px; white-space: nowrap; }
+.ca-verdict { margin-top: 22px; }
+.ca-verdict .ruban { width: 100%; height: auto; margin-top: 10px; }
+
+.ca-liens { display: inline-flex; gap: 14px; white-space: nowrap; }
+.ca-table td:first-child b { white-space: nowrap; }
+.ca-mvts { margin-top: 6px; }
+.ca-mvt { display: flex; align-items: center; justify-content: space-between; gap: 14px; padding: 10px 0; border-top: 1px solid var(--trait); }
+.ca-mvt > div, .ca-mvt-bouton { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; text-align: left; }
+.ca-mvt span { color: var(--encre-2); font-size: 14px; }
+.ca-mvt-bouton { padding: 2px 6px; margin: -2px -6px; border-radius: 4px; cursor: pointer; }
+.ca-mvt-bouton:hover { background: var(--tampon-voile); }
+.ca-montant { white-space: nowrap; font-weight: 600; }
+.ca-arret b { color: var(--encre-2); font-weight: 400; }
+.ca-note { margin-top: 18px; }
+.ca-note textarea { min-height: 64px; }
+
+.ca-releve { margin-top: 18px; }
+.ca-releve td + td { width: auto; }
+.ca-aide { margin-top: 18px; font-size: 14px; }
+.ca-total { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 12px; margin-top: 18px; }
+.ca-total .cle { font-family: var(--gravure); font-size: clamp(30px, 3vw, 42px); line-height: 1; }
+.table tr.cliquable { cursor: pointer; }
+.table tr.cliquable:hover td { background: var(--tampon-voile); }
+
+@media (max-width: 1200px) {
+  .ca-fond .champ { flex-basis: 130px; }
+}
+.ca-liste th:nth-child(2), .ca-liste td:nth-child(2) { text-align: left; }
+.ca-liste td:first-child { white-space: nowrap; width: 1%; padding-right: 16px; }

@@ -143,3 +143,25 @@ export async function imprimer(html) {
   if (window.deniz?.imprimerPdf) return window.deniz.imprimerPdf(html);
   return savePdf(html, 'impression.pdf');
 }
+
+// Feuille de clôture de caisse, rangée dans Documents\Deniz Voyages\Clôtures.
+// cloture : { date, fond, lignes: [{ mode, devise, attendu, fond, compte, ecart }], note, createdBy, updatedBy }.
+export async function clotureHtml({ cloture, nom, data }) {
+  const agence = data.settings.agence;
+  const l = await logo();
+  const ligne = (x) => {
+    const attendu = num(x.attendu) + num(x.fond);
+    const e = num(x.ecart);
+    return `<tr><td>${esc(x.mode)}${x.devise === '€' ? ' (€)' : ''}${x.fond ? `<br><small style="color:#647789">fond compris : ${money(x.fond, x.devise)}</small>` : ''}</td><td class="r">${money(attendu, x.devise)}</td><td class="r">${money(x.compte, x.devise)}</td><td class="r" style="font-weight:700;color:${e < 0 ? '#b42318' : e > 0 ? '#a35c08' : '#1e7a4c'}">${e > 0 ? '+' : ''}${money(e, x.devise)}</td></tr>`;
+  };
+  const ecarts = cloture.lignes.filter((x) => num(x.ecart));
+  return `<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><title>Clôture de caisse</title><style>${BASE_CSS}</style></head><body><div class="page">
+    ${header(agence, l)}
+    <h1>Clôture de caisse</h1>
+    <div class="meta">${esc(nom)} · ${fmtDate(cloture.date)} · fond de caisse ${money(num(cloture.fond?.DA), 'DA')}${num(cloture.fond?.['€']) ? ` et ${money(cloture.fond['€'], '€')}` : ''}</div>
+    <table><tr><th>Mode</th><th class="r">Attendu</th><th class="r">Compté</th><th class="r">Écart</th></tr>${cloture.lignes.map(ligne).join('')}</table>
+    <p style="margin-top:22px"><b>${ecarts.length ? `Écart : ${ecarts.map((x) => `${esc(x.mode)} ${num(x.ecart) > 0 ? '+' : ''}${money(x.ecart, x.devise)}`).join(', ')}` : 'La caisse tombe juste.'}</b></p>
+    ${cloture.note ? `<p>Raison de l'écart : ${esc(cloture.note)}</p>` : ''}
+    <div class="sign"><div>Fermée par : ${esc(cloture.updatedBy || cloture.createdBy || nom)}</div><div>Vérifiée par :</div></div>
+  </div></body></html>`;
+}
