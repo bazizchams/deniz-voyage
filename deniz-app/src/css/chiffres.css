@@ -1,0 +1,33 @@
+/* Écran Chiffres : classes préfixées ch-, couleurs prises dans les variables. */
+.ch-nav { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ch-grand { margin: 18px 0 6px; }
+.ch-grand .cle { font-family: var(--gravure); font-size: clamp(34px, 3.4vw, 52px); line-height: 1.05; white-space: nowrap; margin: 2px 0 4px; }
+.ch-rythme { display: inline-block; margin-left: 6px; font-weight: 600; }
+.ch-releve { margin-top: 8px; }
+.ch-releve td { white-space: nowrap; }
+.ch-table { margin-top: 10px; }
+.ch-table th:not(:first-child), .ch-table td:not(:first-child) { text-align: right; white-space: nowrap; }
+.ch-table td small { display: block; font-size: 14px; color: var(--encre-2); }
+.ch-mois { display: grid; text-align: center; font-size: 13px; margin-top: 6px; }
+.ch-mois button { display: flex; flex-direction: column; align-items: center; padding: 4px 0; border-radius: 4px; cursor: pointer; color: var(--encre-2); }
+.ch-mois button b { color: var(--encre); }
+.ch-mois button:hover { background: var(--tampon-voile); }
+.ch-mois .actuel, .ch-mois .actuel b { color: var(--tampon); }
+.ch-taux { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 8px; }
+.ch-taux .cle { font-family: var(--gravure); font-size: 40px; line-height: 1; }
+.ch-barres { list-style: none; padding: 0; margin: 10px 0 0; }
+.ch-barres li { display: grid; grid-template-columns: minmax(9em, 14em) minmax(0, 1fr) 3em; align-items: center; gap: 12px; padding: 7px 0; border-top: 1px solid var(--trait); }
+.ch-barre { height: 10px; border-radius: 5px; background: var(--trait); overflow: hidden; }
+.ch-barre i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, var(--iris-a), var(--iris-b), var(--iris-c)); }
+.ch-barres b { text-align: right; }
+.ch-equipe { margin-top: 18px; }
+.ch-equipe th:not(:first-child), .ch-equipe td:not(:first-child) { text-align: right; white-space: nowrap; }
+.ch-agent { display: flex; align-items: center; gap: 10px; }
+.ch-agent > span { display: flex; flex-direction: column; }
+.ch-agent small { font-size: 14px; color: var(--encre-2); }
+[data-ecran="chiffres"] .page .section + .section, [data-ecran="chiffres"] .page section + section { margin-top: 18px; }
+@media (max-width: 1200px) {
+  .ch-barres li { grid-template-columns: minmax(7em, 10em) minmax(0, 1fr) 2.5em; }
+  .ch-mois { font-size: 12px; }
+}
+.ch-note { margin-top: 8px; font-size: 14px; }
