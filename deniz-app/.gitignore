@@ -1,0 +1,13 @@
+node_modules/
+dist/
+release/
+devdata/
+*.exe
+*.blockmap
+# Données réelles : ne jamais versionner
+donnees*.json
+scans/
+pieces/
+sauvegardes/
+apercu/ecrans/
+apercu/e2e/

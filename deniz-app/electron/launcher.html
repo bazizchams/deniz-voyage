@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8" />
+<title>Deniz Voyages Gestion</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src 'self' data:" />
+<style>
+  :root { --ink:#0F2A3F; --sea:#1C6E9E; --sea-d:#155A82; --gold:#C9971F; --bg:#F3F6F9; --line:#DCE3EA; --muted:#5B6B7A; --danger:#B42318; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:grid; place-items:center; background:var(--bg); color:var(--ink);
+    font: 15px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif; }
+  main { width:min(760px, 92vw); }
+  .logo { display:block; width:240px; margin:0 auto 8px; }
+  h1 { font-size:26px; text-align:center; margin:0 0 6px; letter-spacing:-.01em; }
+  p.lead { text-align:center; color:var(--muted); margin:0 0 28px; }
+  .choices { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .choice { background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:22px; text-align:left; cursor:pointer;
+    font:inherit; color:inherit; transition: border-color .15s, box-shadow .15s; }
+  .choice:hover { border-color:var(--sea); }
+  .choice:focus-visible { outline:3px solid var(--gold); outline-offset:2px; }
+  .choice[aria-pressed="true"] { border-color:var(--sea); box-shadow:0 0 0 3px rgba(28,110,158,.15); }
+  .choice h2 { margin:0 0 6px; font-size:17px; }
+  .choice p { margin:0; color:var(--muted); font-size:14px; }
+  .panel { margin-top:18px; background:#fff; border:1.5px solid var(--line); border-radius:14px; padding:22px; display:none; }
+  .panel.show { display:block; }
+  label { display:block; font-weight:600; font-size:14px; margin-bottom:6px; }
+  input { width:100%; font:inherit; padding:10px 12px; border:1.5px solid var(--line); border-radius:10px; }
+  input:focus { outline:none; border-color:var(--sea); box-shadow:0 0 0 3px rgba(28,110,158,.15); }
+  .row { display:flex; gap:10px; margin-top:14px; flex-wrap:wrap; }
+  button.primary, button.ghost { font:inherit; font-weight:600; border-radius:10px; padding:10px 18px; cursor:pointer; }
+  button.primary { background:var(--sea); color:#fff; border:none; }
+  button.primary:hover { background:var(--sea-d); }
+  button.ghost { background:#fff; color:var(--sea); border:1.5px solid var(--line); }
+  button:disabled { opacity:.6; cursor:wait; }
+  .found { list-style:none; padding:0; margin:12px 0 0; display:grid; gap:8px; }
+  .found button { width:100%; text-align:left; }
+  .msg { margin:0 0 18px; padding:12px 14px; border-radius:10px; background:#FDECEA; color:var(--danger); display:none; }
+  .msg.show { display:block; }
+  .hint { color:var(--muted); font-size:13px; margin-top:10px; }
+</style>
+</head>
+<body>
+<main>
+  <img class="logo" src="logo.png" alt="Deniz Voyages" />
+  <h1>Configuration de ce poste</h1>
+  <p class="lead">À faire une seule fois sur chaque PC. Vous pourrez changer ce choix dans les Paramètres.</p>
+  <div class="msg" id="msg" role="alert"></div>
+  <div class="choices">
+    <button class="choice" id="c-server" aria-pressed="false">
+      <h2>C'est le PC principal</h2>
+      <p>Il garde toutes les données de l'agence. Il doit rester allumé pendant que les autres travaillent.</p>
+    </button>
+    <button class="choice" id="c-client" aria-pressed="false">
+      <h2>Se connecter au PC principal</h2>
+      <p>Pour les autres postes de l'agence, sur le même Wi-Fi ou réseau.</p>
+    </button>
+  </div>
+
+  <section class="panel" id="p-server">
+    <p style="margin-top:0">Les données seront enregistrées sur ce PC, avec une sauvegarde automatique chaque jour.</p>
+    <p class="hint">Si Windows demande l'autorisation d'accès au réseau, cliquez sur « Autoriser » : les autres postes en ont besoin pour se connecter.</p>
+    <div class="row"><button class="primary" id="go-server">Utiliser ce PC comme PC principal</button></div>
+  </section>
+
+  <section class="panel" id="p-client">
+    <div class="row" style="margin-top:0"><button class="ghost" id="scan">Rechercher le PC principal sur le réseau</button></div>
+    <ul class="found" id="found"></ul>
+    <div style="margin-top:16px">
+      <label for="host">Ou saisissez son adresse IP</label>
+      <input id="host" placeholder="Exemple : 192.168.1.20" inputmode="decimal" />
+      <p class="hint">L'adresse s'affiche sur le PC principal, dans Paramètres → Réseau et sauvegardes.</p>
+    </div>
+    <div class="row"><button class="primary" id="go-client">Se connecter</button></div>
+  </section>
+</main>
+<script>
+  const $ = (id) => document.getElementById(id);
+  const msg = new URLSearchParams(location.search).get('message');
+  if (msg) { $('msg').textContent = msg; $('msg').classList.add('show'); }
+  const pick = (mode) => {
+    $('c-server').setAttribute('aria-pressed', mode === 'server');
+    $('c-client').setAttribute('aria-pressed', mode === 'client');
+    $('p-server').classList.toggle('show', mode === 'server');
+    $('p-client').classList.toggle('show', mode === 'client');
+  };
+  $('c-server').onclick = () => pick('server');
+  $('c-client').onclick = () => pick('client');
+  window.deniz.getConfig().then(({ config }) => {
+    if (config?.mode === 'client') { pick('client'); $('host').value = config.host || ''; }
+  });
+  const showError = (t) => { $('msg').textContent = t; $('msg').classList.add('show'); };
+  $('go-server').onclick = async (e) => {
+    e.target.disabled = true;
+    const r = await window.deniz.setConfig({ mode: 'server' });
+    if (!r.ok) { showError(r.error); e.target.disabled = false; }
+  };
+  const connect = async (host, btn) => {
+    btn.disabled = true; const old = btn.textContent; btn.textContent = 'Connexion…';
+    const r = await window.deniz.setConfig({ mode: 'client', host });
+    if (!r.ok) { showError(r.error); btn.disabled = false; btn.textContent = old; }
+  };
+  $('go-client').onclick = (e) => connect($('host').value, e.target);
+  $('host').addEventListener('keydown', (e) => { if (e.key === 'Enter') connect($('host').value, $('go-client')); });
+  $('scan').onclick = async (e) => {
+    const btn = e.target; btn.disabled = true; btn.textContent = 'Recherche en cours…';
+    const list = await window.deniz.discover();
+    $('found').innerHTML = '';
+    if (!list.length) {
+      const li = document.createElement('li'); li.className = 'hint';
+      li.textContent = "Aucun PC principal trouvé. Vérifiez qu'il est allumé avec l'application ouverte, ou saisissez son adresse.";
+      $('found').append(li);
+    }
+    for (const s of list) {
+      const li = document.createElement('li'); const b = document.createElement('button');
+      b.className = 'ghost'; b.textContent = `Se connecter à ${s.hostname} (${s.host})`;
+      b.onclick = () => connect(s.host, b); li.append(b); $('found').append(li);
+    }
+    btn.disabled = false; btn.textContent = 'Rechercher à nouveau';
+  };
+</script>
+</body>
+</html>

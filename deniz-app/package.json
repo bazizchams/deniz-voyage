@@ -1,0 +1,79 @@
+{
+    "name":  "deniz-voyages-gestion",
+    "productName":  "Deniz Voyages Gestion",
+    "version":  "1.4.0",
+    "description":  "Gestion des clients, procédures et paiements de l\u0027agence Deniz Voyages",
+    "author":  "Deniz Voyages",
+    "private":  true,
+    "main":  "electron/main.cjs",
+    "scripts":  {
+                    "dev:ui":  "vite",
+                    "build:ui":  "vite build",
+                    "serve":  "node server/standalone.cjs",
+                    "icons":  "node scripts/make-icons.cjs",
+                    "start":  "vite build \u0026\u0026 electron .",
+                    "dist":  "vite build \u0026\u0026 electron-builder --win nsis --x64"
+                },
+    "dependencies":  {
+                         "exceljs":  "^4.4.0"
+                     },
+    "devDependencies":  {
+                            "@fontsource-variable/bricolage-grotesque":  "^5.1.0",
+                            "@fontsource-variable/manrope":  "^5.1.0",
+                            "@vitejs/plugin-react":  "^4.3.4",
+                            "electron":  "^33.2.1",
+                            "electron-builder":  "^25.1.8",
+                            "lucide-react":  "^0.468.0",
+                            "react":  "^18.3.1",
+                            "react-dom":  "^18.3.1",
+                            "sharp":  "^0.33.5",
+                            "vite":  "^6.0.5",
+                            "tesseract.js":  "^7.0.0",
+                            "mrz":  "^5.0.2",
+                            "@tesseract.js-data/eng":  "^1.0.0",
+                            "gsap":  "^3.15.1",
+                            "three":  "^0.187.0"
+                        },
+    "build":  {
+                  "appId":  "dz.denizvoyages.gestion",
+                  "productName":  "Deniz Voyages Gestion",
+                  "directories":  {
+                                      "output":  "release",
+                                      "buildResources":  "build"
+                                  },
+                  "files":  [
+                                "electron/**/*",
+                                "server/**/*",
+                                "dist/renderer/**/*",
+                                "package.json"
+                            ],
+                  "win":  {
+                              "target":  [
+                                             {
+                                                 "target":  "nsis",
+                                                 "arch":  [
+                                                              "x64"
+                                                          ]
+                                             }
+                                         ],
+                              "icon":  "build/icon.png"
+                          },
+                  "nsis":  {
+                               "oneClick":  false,
+                               "perMachine":  true,
+                               "allowToChangeInstallationDirectory":  true,
+                               "createDesktopShortcut":  true,
+                               "createStartMenuShortcut":  true,
+                               "shortcutName":  "Deniz Voyages Gestion",
+                               "artifactName":  "Installer-Deniz-Voyages-Gestion-${version}.exe",
+                               "language":  "1036",
+                               "include":  "build/installer.nsh",
+                               "runAfterFinish":  true
+                           }
+              },
+    "allowScripts":  {
+                         "electron@33.4.11":  true,
+                         "esbuild@0.25.12":  true,
+                         "sharp@0.33.5":  true
+                     }
+}

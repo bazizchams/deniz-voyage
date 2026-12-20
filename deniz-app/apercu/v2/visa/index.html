@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deniz Voyages Gestion 2.0, direction Visa</title>
+<link rel="stylesheet" href="style.css">
+<script>if (new URLSearchParams(location.search).get('theme') === 'dark') document.documentElement.dataset.theme = 'dark';</script>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <!-- L'encrage : bord un peu baveux et manques, comme un vrai tampon -->
+  <filter id="encrage" x="-8%" y="-8%" width="116%" height="116%">
+    <feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="2" seed="4" result="grain"/>
+    <feDisplacementMap in="SourceGraphic" in2="grain" scale="1.5" result="bord"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".045 .07" numOctaves="3" seed="11" result="nuage"/>
+    <feColorMatrix in="nuage" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -2.6 0 0 0 2.35" result="masque"/>
+    <feComposite in="bord" in2="masque" operator="in"/>
+  </filter>
+</defs></svg>
+
+<div class="app" id="app" hidden>
+  <header class="haut">
+    <div class="marque"><img src="logo.png" alt="Deniz Voyages"></div>
+    <nav class="sections" id="sections" aria-label="Sections"></nav>
+    <div class="poste" id="poste"></div>
+  </header>
+  <main class="corps" id="corps"></main>
+  <footer class="zone">
+    <button class="chercher" id="chercher"><svg class="icone" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>Chercher ou commander<kbd>Ctrl K</kbd></button>
+    <button class="ligne" id="ligne" title="Copier la référence"></button>
+  </footer>
+</div>
+
+<div class="connexion" id="connexion" hidden></div>
+<div class="voile" id="voile" hidden></div>
+<div class="notif" id="notif" role="status" hidden></div>
+
+<script src="guilloche.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
