@@ -1,0 +1,20 @@
+/* Écran Services : classes préfixées se-, couleurs prises dans les variables. */
+.se-rien { padding: 10px 14px; font-size: 14px; }
+.se-nb { font-size: 13px; font-weight: 700; color: var(--encre-2); min-width: 1.6em; text-align: right; }
+.se-cat { width: 100%; margin-top: 12px; justify-content: space-between; }
+.talons-tete .porte-menu { display: block; }
+.se-prix { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; margin: 18px 0 14px; }
+.se-prix .cle { font-family: var(--gravure); font-size: clamp(30px, 3vw, 46px); line-height: 1; white-space: nowrap; }
+.se-prix .statut { flex: none; }
+.se-details { margin-top: 12px; white-space: pre-wrap; }
+.se-titre { white-space: normal; margin-bottom: 6px; }
+.se-vide { margin: 18px 0; color: var(--encre-2); }
+.se-docs { list-style: none; padding: 0; margin: 16px 0 0; }
+.se-docs li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; align-items: center; gap: 10px; min-height: 48px; border-top: 1px solid var(--trait); }
+.se-docs li:last-child { border-bottom: 1px solid var(--trait); }
+.se-num { font-family: var(--gravure); font-size: 22px; color: var(--tampon); text-align: center; }
+.se-outils { display: inline-flex; gap: 2px; }
+.se-ajout { display: flex; align-items: end; gap: 10px; margin-top: 18px; }
+.se-ajout .champ { flex: 1; margin: 0; }
+.se-enreg { margin-top: 16px; }
+[data-ecran="services"] .page-g .titre-page { white-space: normal; }
