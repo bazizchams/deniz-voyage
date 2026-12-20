@@ -1,0 +1,30 @@
+/* Écran Liste d'attente : classes préfixées at-, couleurs prises dans les variables. */
+.at-places { margin: 18px 0 8px; }
+.at-liste { margin-top: 6px; list-style: none; padding: 0; }
+.at-liste li + li { border-top: 1px solid var(--trait); }
+.at-inscrit { width: 100%; display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; gap: 12px; align-items: center; min-height: 56px; padding: 6px 10px; border-radius: 4px; text-align: left; cursor: pointer; }
+.at-inscrit:hover { background: var(--tampon-voile); }
+.at-inscrit[aria-current] { background: var(--tampon-voile); box-shadow: inset 4px 0 0 var(--tampon); }
+.at-rang { font-family: var(--gravure); font-size: 26px; line-height: 1; text-align: center; color: var(--tampon); }
+.at-qui { display: flex; flex-direction: column; min-width: 0; }
+.at-qui span { font-size: 14px; color: var(--encre-2); }
+.at-etat { font-size: 14px; font-weight: 600; text-align: right; max-width: 13em; }
+.at-coupure { padding: 8px 10px; font-size: 14px; font-weight: 600; color: var(--ambre); border-top: 2px dashed var(--ambre) !important; }
+.at-tete { display: flex; gap: 20px; align-items: center; margin-bottom: 14px; }
+.at-numero { font-family: var(--gravure); font-size: 64px; line-height: 1; color: var(--tampon); }
+.at-tete .titre-page { white-space: normal; }
+.at-choisi { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--trait-fort); border-radius: 6px; margin-bottom: 12px; }
+.at-choisi > div { display: flex; flex-direction: column; }
+.at-trouves { list-style: none; padding: 0; margin: -4px 0 12px; border: 1px solid var(--trait); border-radius: 6px; }
+.at-trouves li + li { border-top: 1px solid var(--trait); }
+.at-trouves button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; text-align: left; cursor: pointer; }
+.at-trouves button:hover { background: var(--tampon-voile); }
+.at-ou { margin: 4px 0 8px; font-size: 14px; }
+.at-sous { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin-top: 6px; color: var(--encre-2); }
+.at-sous .statut { flex: none; }
+[data-ecran="attente"] .page-g .titre-page { white-space: normal; }
+@media (max-width: 1200px) {
+  .at-etat { max-width: 9em; }
+  .at-inscrit { grid-template-columns: 30px minmax(0, 1fr) auto; gap: 8px; }
+  .at-numero { font-size: 48px; }
+}
