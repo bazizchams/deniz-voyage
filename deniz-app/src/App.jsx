@@ -99,7 +99,7 @@ function Haut({ section, theme, changerTheme, sortir, aide }) {
       </nav>
       <div className="poste">
         <time>{dateCourte(todayISO())}, {heure(maintenant.toTimeString())}</time>
-        {admin && scope !== 'all' && <button type="button" className="vue" title="Revenir à toute l'agence" onClick={() => setScope('all')}>Vue de {userName(data, scope)}</button>}
+        {data && admin && scope !== 'all' && <button type="button" className="vue" title="Revenir à toute l'agence" onClick={() => setScope('all')}>Vue de {userName(data, scope)}</button>}
         <button type="button" onClick={changerTheme} title={theme === 'dark' ? 'Mode clair' : 'Mode sombre'} aria-label={theme === 'dark' ? 'Mode clair' : 'Mode sombre'}>{theme === 'dark' ? <Sun {...ICON} /> : <Moon {...ICON} />}</button>
         <Menu cote="droite" className="" label="Mon compte et vue" bouton={<><Sceau userId={user.id} taille={34} /><span className="nom-poste">{user.nom}</span></>} items={[
           admin && { texte: 'Voir les chiffres et les dossiers de' },

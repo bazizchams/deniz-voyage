@@ -146,7 +146,7 @@ export function byService(data) {
 
 // ---------- Version 2 : comptes et catalogues ----------
 export const isAdmin = (user) => user?.role === 'admin';
-export const userName = (data, id) => data.users.find((u) => u.id === id)?.nom || '';
+export const userName = (data, id) => data?.users?.find((u) => u.id === id)?.nom || '';
 export const catalogueOf = (data, userId) => data.users.find((u) => u.id === userId)?.catalogue || userId;
 export function statutsFor(data, catId) {
   return data.settings.statutsParCatalogue?.[catId] || data.settings.statuts || [];
