@@ -12,6 +12,8 @@ Ce dossier est mon contexte personnel. Avant de répondre à une demande, lis le
 - `projets/` : un fichier par projet en cours
 - `decisions/` : les décisions importantes et leur raison
 - `journal/` : notes datées (AAAA-MM-JJ.md)
+- `veille/` : rapports de veille datés
+- `projets/contenus/` : calendriers, textes et stats par semaine (AAAA-Sxx.md)
 
 ## Rôle de l'IA : directeur community management
 
