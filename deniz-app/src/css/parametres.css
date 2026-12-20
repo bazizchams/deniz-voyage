@@ -1,0 +1,80 @@
+/* Écran Paramètres : classes préfixées pa-, couleurs prises dans les variables. */
+.pa-cache { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.pa-form { margin-top: 18px; }
+.pa-note { margin-top: 14px; }
+[data-ecran="parametres"] .page .titre-page { white-space: normal; }
+
+/* Agence : aperçu de l'en-tête d'un reçu */
+.pa-entete { margin: 18px 0 16px; padding: 22px 24px; border: 1.5px dashed var(--trait-fort); border-radius: 8px; display: grid; gap: 4px; }
+.pa-entete-nom { font-family: var(--gravure); font-size: 30px; line-height: 1.1; margin-bottom: 4px; }
+.pa-entete-titre { margin-top: 14px; padding-top: 10px; border-top: 1px solid var(--trait); letter-spacing: .14em; font-weight: 600; font-size: 14px; color: var(--tampon); }
+
+/* Équipe */
+.pa-equipe { margin-top: 16px; }
+.pa-equipe tr[aria-current='true'] td { background: var(--tampon-voile); }
+.pa-equipe tr[aria-current='true'] td:first-child { box-shadow: inset 3px 0 0 var(--tampon); }
+.pa-equipe td:first-child { padding-left: 8px; }
+.pa-qui { display: flex; align-items: center; gap: 10px; }
+.pa-qui b { display: block; font-weight: 600; }
+.pa-compte { display: flex; align-items: center; gap: 16px; margin-bottom: 14px; }
+.pa-compte .titre-page { margin-bottom: 4px; }
+
+/* Statuts */
+.pa-statuts { list-style: none; padding: 0; margin: 16px 0 0; }
+.pa-statuts li { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto auto; align-items: center; gap: 10px; min-height: 52px; border-top: 1px solid var(--trait); }
+.pa-statuts li:last-child { border-bottom: 1px solid var(--trait); }
+.pa-num { font-family: var(--gravure); font-size: 22px; color: var(--tampon); text-align: center; }
+.pa-statut.compte { width: 100%; text-align: left; font-weight: 500; }
+.pa-statut[readonly] { background: transparent; border-bottom-style: dashed; color: var(--encre-2); }
+.pa-util { font-size: 14px; white-space: nowrap; }
+.pa-outils { display: inline-flex; gap: 2px; }
+.pa-unite { display: flex; align-items: center; gap: 10px; }
+.pa-unite input { max-width: 180px; }
+
+/* Messages WhatsApp */
+.pa-messages { list-style: none; padding: 0; margin: 16px 0 0; }
+.pa-messages > li { border-top: 1px solid var(--trait); padding: 12px 0; }
+.pa-messages > li:last-child { border-bottom: 1px solid var(--trait); }
+.pa-messages > li[aria-current='true'] { padding: 16px 0; }
+.pa-message { display: grid; gap: 2px; width: 100%; text-align: left; padding: 4px 6px; border-radius: 5px; }
+.pa-message:hover { background: var(--tampon-voile); }
+.pa-message .second { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; }
+.pa-bulle { margin: 16px 0 22px; max-width: 30em; padding: 14px 16px 10px; border-radius: 12px 12px 12px 3px; background: var(--vert-voile); border: 1px solid var(--trait); }
+.pa-bulle p { white-space: pre-wrap; }
+.pa-bulle small { display: block; margin-top: 8px; font-size: 13px; color: var(--encre-2); text-align: right; }
+.pa-variables { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 6px 16px; margin: 10px 0 0; align-items: baseline; }
+.pa-variables dd { margin: 0; color: var(--encre-2); }
+.pa-variables code { font-family: var(--chiffres, monospace); font-size: 14px; padding: 1px 6px; border-radius: 4px; background: var(--tampon-voile); color: var(--tampon); }
+
+/* Postes */
+.pa-ip { margin: 12px 0; font-family: var(--gravure); font-size: clamp(26px, 2.6vw, 38px); line-height: 1.15; overflow-wrap: anywhere; color: var(--tampon); }
+
+/* Sauvegardes */
+.pa-restaurer { margin-top: 16px; }
+.pa-restaurer td:first-child { white-space: nowrap; }
+.pa-disques { display: grid; gap: 4px; border: 0; padding: 0; margin: 0; }
+.pa-disques legend { margin-bottom: 8px; }
+.pa-disques input[type='radio'] { appearance: auto; width: 18px; height: 18px; margin-top: 2px; accent-color: var(--tampon); }
+
+/* Journal */
+.pa-filtres { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin: 18px 0 14px; }
+.pa-filtres .recherche { flex: 1 1 280px; max-width: 460px; }
+.pa-filtres .champ { flex: 0 0 220px; }
+.pa-journal .pa-date { white-space: nowrap; color: var(--encre-2); }
+.pa-journal td.texte { min-width: 18em; }
+.pa-action { font-weight: 500; }
+
+/* Respiration entre les sections d'une page */
+[data-ecran="parametres"] .page > section { margin-top: 8px; }
+[data-ecran="parametres"] .page > section > .section-titre { margin-bottom: 8px; }
+[data-ecran="parametres"] .section-titre .lien { white-space: nowrap; }
+.pa-statuts li { grid-template-columns: 34px minmax(0, 1fr) 6.6em auto; }
+.pa-util { text-align: right; }
+.pa-messages .champ textarea { height: 150px; }
+.pa-journal td.pa-date { white-space: nowrap; }
+
+@media (max-width: 1200px) {
+  .pa-statuts li { grid-template-columns: 28px minmax(0, 1fr) auto; }
+  .pa-util { display: none; }
+  .pa-entete { padding: 16px; }
+}
