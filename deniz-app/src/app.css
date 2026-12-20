@@ -162,3 +162,12 @@ a.bouton { text-decoration: none; }
 @media (max-width: 1180px) { .sections button { padding: 0 7px; font-stretch: 80%; } }
 @media (max-height: 780px) { .fenetre-tete { padding-block: 16px 10px; } .fenetre-pied { padding-block: 10px 12px; } .fenetre-corps { gap: 14px; } }
 @media print { .app, .voile, .notif { display: none !important; } }
+
+/* ------------------------------------------------------------ Connexion (Login.jsx) */
+.connexion .sceau { overflow: visible; }
+.connexion .sceau .medaillon { position: absolute; left: 50%; top: 50%; width: min(118vh, 92%); aspect-ratio: 1; transform: translate(-50%, -50%); pointer-events: none; }
+.connexion .sceau img { position: relative; }
+.volet form .champ span { font-size: 15px; }
+.volet .pin label { font-size: 15px; color: var(--encre-2); }
+.volet .pin label b { color: var(--encre); }
+.volet > p.rouge { margin-top: -18px; font-weight: 500; }
