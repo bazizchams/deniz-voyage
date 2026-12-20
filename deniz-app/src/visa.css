@@ -13,33 +13,33 @@
   --texte: 'Radio Canada', 'Segoe UI', sans-serif;
   --lecture: 'Azeret Mono', monospace;
 
-  /* Clair : papier de sécurité à fond irisé, sous la couverture aubergine */
-  --couverture: #34203f;
-  --couverture-2: #49315a;
-  --sur-couverture: #efe4f4;
-  --rose: #f4e0ea;
-  --glace: #e7e9f6;
-  --celadon: #d8eee6;
-  --talon: #e4e7f0;
-  --talon-survol: #d8dce9;
-  --zone: #f3f4fa;
-  --encre: #27183a;
-  --encre-2: #564968;
-  --trait: rgba(39, 24, 58, .2);
-  --trait-fort: rgba(39, 24, 58, .55);
-  --tampon: #5b2378;
+  /* Clair : papier de sécurité à fond irisé jaune et bleu, sous une couverture bleu nuit */
+  --couverture: #0f2747;
+  --couverture-2: #1d3d68;
+  --sur-couverture: #e8f0fb;
+  --rose: #fbf0cc;
+  --glace: #e5eefa;
+  --celadon: #d3e6f7;
+  --talon: #e3eaf4;
+  --talon-survol: #d4deec;
+  --zone: #f2f6fb;
+  --encre: #122440;
+  --encre-2: #475a76;
+  --trait: rgba(18, 36, 64, .2);
+  --trait-fort: rgba(18, 36, 64, .55);
+  --tampon: #1a4c9c;
   --sur-tampon: #ffffff;
-  --tampon-voile: rgba(91, 35, 120, .08);
+  --tampon-voile: rgba(26, 76, 156, .08);
   --rouge: #ac1135;
   --rouge-voile: rgba(172, 17, 53, .09);
   --vert: #0b604d;
   --ambre: #754700;
-  --iris-a: #cf5f98;
-  --iris-b: #5568c4;
-  --iris-c: #21947b;
-  --pli: rgba(39, 24, 58, .2);
-  --voile: rgba(52, 32, 63, .62);
-  --ombre: 0 18px 50px rgba(20, 8, 28, .45);
+  --iris-a: #d9a300;
+  --iris-b: #3f7fd6;
+  --iris-c: #0e3f8f;
+  --pli: rgba(18, 36, 64, .2);
+  --voile: rgba(15, 39, 71, .62);
+  --ombre: 0 18px 50px rgba(6, 16, 32, .45);
   --force-fond: .62;
   --melange: multiply;
 
@@ -49,51 +49,51 @@
   --marge-page: 30px;
   color-scheme: light;
 }
-/* Sombre : le même papier sous la lampe UV. Les fils deviennent fluorescents. */
+/* Sombre : le même papier sous la lampe UV. Les fils deviennent fluorescents, jaune et bleu. */
 :root[data-theme='dark'] {
-  --couverture: #130e22;
-  --couverture-2: #271d3d;
-  --sur-couverture: #e9e0f5;
-  --rose: #2c1c40;
-  --glace: #1f1e42;
-  --celadon: #17303b;
-  --talon: #1c1834;
-  --talon-survol: #28224a;
-  --zone: #1c1834;
-  --encre: #f1ecfa;
-  --encre-2: #bdb2d3;
-  --trait: rgba(226, 214, 255, .2);
-  --trait-fort: rgba(226, 214, 255, .5);
-  --tampon: #d9b8ff;
-  --sur-tampon: #26113c;
-  --tampon-voile: rgba(217, 184, 255, .1);
+  --couverture: #08121f;
+  --couverture-2: #15294a;
+  --sur-couverture: #e6eefa;
+  --rose: #2a2510;
+  --glace: #13213d;
+  --celadon: #0f2c47;
+  --talon: #101c33;
+  --talon-survol: #1a2a4a;
+  --zone: #101c33;
+  --encre: #eef3fb;
+  --encre-2: #b0bfd6;
+  --trait: rgba(214, 228, 255, .2);
+  --trait-fort: rgba(214, 228, 255, .5);
+  --tampon: #ffd257;
+  --sur-tampon: #1c1600;
+  --tampon-voile: rgba(255, 210, 87, .1);
   --rouge: #ff9db1;
   --rouge-voile: rgba(255, 120, 150, .14);
   --vert: #82e9cd;
   --ambre: #ffd27d;
-  --iris-a: #ff74c4;
-  --iris-b: #7f9dff;
-  --iris-c: #4fefcd;
+  --iris-a: #ffd04a;
+  --iris-b: #6fa6ff;
+  --iris-c: #3fd2ff;
   --pli: rgba(0, 0, 0, .55);
-  --voile: rgba(8, 5, 18, .74);
+  --voile: rgba(4, 9, 18, .74);
   --ombre: 0 18px 50px rgba(0, 0, 0, .7);
   --force-fond: .5;
   --melange: screen;
   color-scheme: dark;
 }
 /* Couleur de destination, appliquée aux rosaces et aux tampons de visa */
-.p-france   { --pays-a: #2b4da6; --pays-b: #8e3a9c; }
+.p-france   { --pays-a: #2b4da6; --pays-b: #b07d00; }
 .p-italie   { --pays-a: #0d6e4f; --pays-b: #3c8f2b; }
 .p-turquie  { --pays-a: #0a6c86; --pays-b: #2b4da6; }
 .p-belgique { --pays-a: #7d5a00; --pays-b: #a8432b; }
-.p-canada   { --pays-a: #a3235f; --pays-b: #7a2f9a; }
-.p-agence   { --pays-a: #5b2378; --pays-b: #21947b; }
-[data-theme='dark'] .p-france   { --pays-a: #8fb0ff; --pays-b: #f093ff; }
+.p-canada   { --pays-a: #a3235f; --pays-b: #1a4c9c; }
+.p-agence   { --pays-a: #1a4c9c; --pays-b: #b58600; }
+[data-theme='dark'] .p-france   { --pays-a: #8fb0ff; --pays-b: #ffd257; }
 [data-theme='dark'] .p-italie   { --pays-a: #5ff0bb; --pays-b: #b5ee7c; }
 [data-theme='dark'] .p-turquie  { --pays-a: #5fe3ff; --pays-b: #8fb0ff; }
 [data-theme='dark'] .p-belgique { --pays-a: #ffd27d; --pays-b: #ffa08a; }
-[data-theme='dark'] .p-canada   { --pays-a: #ff8dc0; --pays-b: #dba0ff; }
-[data-theme='dark'] .p-agence   { --pays-a: #d9b8ff; --pays-b: #4fefcd; }
+[data-theme='dark'] .p-canada   { --pays-a: #ff8dc0; --pays-b: #8fb0ff; }
+[data-theme='dark'] .p-agence   { --pays-a: #8fb0ff; --pays-b: #ffd257; }
 
 * { box-sizing: border-box; margin: 0; }
 html, body { height: 100%; }
@@ -138,7 +138,7 @@ strong, b { font-weight: 600; }
 .poste time { font-size: 14px; opacity: .92; }
 .poste button { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 8px; border-radius: 8px; color: inherit; }
 .poste button:hover { background: var(--couverture-2); }
-.poste .rosace { --pays-a: #f2a7cd; --pays-b: #8ee6cf; }
+.poste .rosace { --pays-a: #ffd257; --pays-b: #8fb8ff; }
 .icone { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
 
 .corps { display: grid; grid-template-columns: var(--l-talons) minmax(0, 1fr) auto; min-height: 0; perspective: 2400px; }

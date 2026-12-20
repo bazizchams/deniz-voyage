@@ -15,7 +15,7 @@ const Medaillon = memo(function Medaillon({ lobes, n }) {
   const anneaux = useMemo(() => medaillon(lobes), [lobes]);
   return (
     <svg className="medaillon" viewBox="-1050 -1050 2100 2100" aria-hidden="true">
-      <defs><linearGradient id="gmed" gradientUnits="userSpaceOnUse" x1="-900" y1="-900" x2="900" y2="600"><stop offset="0" stopColor="#ff9ccb" /><stop offset=".35" stopColor="#a9b4ff" /><stop offset=".7" stopColor="#7ff0d2" /><stop offset="1" stopColor="#f3d27a" /></linearGradient></defs>
+      <defs><linearGradient id="gmed" gradientUnits="userSpaceOnUse" x1="-900" y1="-900" x2="900" y2="600"><stop offset="0" stopColor="#ffd257" /><stop offset=".35" stopColor="#8fb8ff" /><stop offset=".7" stopColor="#4fc3ff" /><stop offset="1" stopColor="#f3d27a" /></linearGradient></defs>
       {anneaux.map((d, i) => (
         <path key={i} d={d} fill="none" stroke="url(#gmed)" strokeWidth="1.5"
           style={{ transform: `rotate(${i < n ? 0 : ECARTS[i]}deg)`, opacity: i < n ? 1 : 0.55, transition: reducedMotion() ? 'none' : 'transform .18s cubic-bezier(.2,.75,.25,1), opacity .18s' }} />
