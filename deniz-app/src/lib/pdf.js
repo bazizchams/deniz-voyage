@@ -132,3 +132,14 @@ export async function savePdf(html, filename) {
   setTimeout(() => w.print(), 600);
   return { ok: true };
 }
+
+// 2.0 : range le PDF dans Documents\Deniz Voyages\<dossier>\<année>\ sans fenêtre, et renvoie le chemin.
+// Repli (navigateur, poste resté en 1.4) : l'ancienne fenêtre d'enregistrement ou l'impression.
+export async function rangerPdf({ html, nom, dossier }) {
+  if (window.deniz?.enregistrerPdf) return window.deniz.enregistrerPdf(html, nom, dossier);
+  return savePdf(html, nom);
+}
+export async function imprimer(html) {
+  if (window.deniz?.imprimerPdf) return window.deniz.imprimerPdf(html);
+  return savePdf(html, 'impression.pdf');
+}
