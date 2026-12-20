@@ -1,0 +1,32 @@
+/* Écran Devis : classes préfixées dv-, couleurs prises dans les variables. */
+.dv-rien { padding: 10px 14px; font-size: 14px; }
+.dv-nb { font-weight: 700; color: var(--tampon); white-space: nowrap; }
+.dv-lignes { margin-top: 18px; }
+.dv-lignes td { vertical-align: middle; }
+.dv-lignes th:nth-child(4), .dv-lignes td:nth-child(4) { text-align: right; white-space: nowrap; }
+.dv-qte { width: 64px; }
+.dv-prix { display: inline-flex; align-items: center; gap: 6px; }
+.dv-prix input { width: 110px; }
+.dv-prix span { font-weight: 600; color: var(--encre-2); }
+.dv-remise { max-width: 260px; margin-top: 18px; }
+.dv-choisi { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--trait-fort); border-radius: 6px; margin-top: 8px; }
+.dv-choisi > div { display: flex; flex-direction: column; min-width: 0; }
+.dv-trouves { list-style: none; padding: 0; margin: -4px 0 12px; border: 1px solid var(--trait); border-radius: 6px; }
+.dv-trouves li + li { border-top: 1px solid var(--trait); }
+.dv-trouves button { width: 100%; display: flex; justify-content: space-between; gap: 12px; padding: 9px 12px; text-align: left; cursor: pointer; }
+.dv-trouves button:hover { background: var(--tampon-voile); }
+.dv-total + .dv-total { margin-top: 16px; }
+.dv-total .releve { margin-bottom: 8px; }
+.dv-cle { font-family: var(--gravure); font-size: clamp(30px, 3vw, 46px); line-height: 1.05; white-space: nowrap; }
+[data-ecran="devis"] .page-g .titre-page { white-space: normal; }
+.dv-lignes .compte { height: 38px; }
+.dv-qte.compte { width: 64px; }
+.dv-prix .compte { width: 116px; }
+[data-ecran="devis"] .page-g .section-titre .lien { white-space: nowrap; }
+@media (max-width: 1200px) {
+  .dv-qte.compte { width: 48px; }
+  .dv-prix .compte { width: 84px; }
+  .dv-prix span { display: none; }
+  .dv-lignes td, .dv-lignes th { padding-left: 4px; padding-right: 4px; }
+  .dv-lignes td:nth-child(4) { white-space: normal; }
+}
