@@ -1,0 +1,22 @@
+/* Écran Fournisseurs : classes préfixées fo-, couleurs prises dans les variables. */
+.fo-rien { padding: 10px 14px; font-size: 14px; }
+.fo-argent { margin: 18px 0 6px; }
+.fo-vues { display: inline-flex; gap: 14px; }
+.fo-vues .lien[aria-pressed="true"] { color: var(--encre); font-weight: 600; text-decoration: none; box-shadow: inset 0 -2px 0 var(--tampon); }
+.fo-table { margin-top: 10px; }
+.fo-table th:first-child, .fo-table td:first-child { padding-left: 12px; }
+.fo-num { white-space: nowrap; }
+.fo-table td:nth-child(2) { font-size: 14px; font-weight: 600; white-space: nowrap; }
+.fo-table th:last-child, .fo-table td:last-child { text-align: right; white-space: nowrap; }
+.fo-table tr[aria-current] td { background: var(--tampon-voile); }
+.fo-table tr[aria-current] td:first-child { box-shadow: inset 4px 0 0 var(--tampon); }
+.fo-resume td:nth-child(2) { font-weight: 400; text-align: right; width: 1%; }
+.fo-resume th:nth-child(2) { text-align: right; }
+.fo-resume td:nth-child(3), .fo-resume th:nth-child(3) { text-align: right; }
+.fo-titre { white-space: normal; margin-top: 2px; }
+.fo-etat { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; margin: 8px 0 14px; }
+.fo-etat .statut { flex: none; }
+[data-ecran="fournisseurs"] .page-g .titre-page { white-space: normal; }
+@media (max-width: 1200px) {
+  .fo-table td:nth-child(2) { white-space: normal; }
+}
