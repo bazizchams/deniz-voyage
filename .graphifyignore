@@ -1,0 +1,15 @@
+# Fichiers de production (images, vidéos, audios) : pas de connaissance utile pour le graphe
+projets/contenus/rendus/
+projets/contenus/rushes/
+projets/vitrine/maquettes/
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.mp4
+*.mov
+*.mp3
+*.wav
+*.m4a
+*.pdf
+.obsidian/
