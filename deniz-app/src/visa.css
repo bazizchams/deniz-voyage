@@ -278,7 +278,7 @@ strong, b { font-weight: 600; }
 .voyageur.refuse + .voyageur { border-top-color: transparent; }
 
 .argent { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 16px; align-items: end; }
-.argent .cle { font-family: var(--gravure); font-size: 50px; line-height: 1; white-space: nowrap; }
+.argent .cle { font-family: var(--gravure); font-size: clamp(30px, 3vw, 46px); line-height: 1; white-space: nowrap; }
 .argent .ruban { grid-column: 1 / -1; margin-top: 8px; }
 .argent .bornes { grid-column: 1 / -1; display: flex; justify-content: space-between; font-size: 14px; }
 
