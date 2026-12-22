@@ -37,11 +37,11 @@ Après les écrans : version 2.0.0, écran de secours si l'application plante, c
 - Un test échoue sous Linux à cause des lettres de lecteur ; à confirmer sous Windows.
 - Aucune règle CSS sous 1180 px : inutilisable sur téléphone en l'état.
 - Aucun champ propre à l'hôtel (nom, arrivée, départ, numéro de réservation).
-- Le serveur parle en HTTP simple sur le réseau, et la fiche client contient le mot de passe email du client (`mdpEmail`) et ses comptes. À examiner.
+- Le serveur parle en HTTP simple sur le réseau, et la fiche client contient le mot de passe email du client (`mdpEmail`) et ses comptes. Le mot de passe est enregistré sans chiffrement et sort dans l'export Excel (`server/export.cjs`). Point de sécurité prioritaire.
 
 ## À lire avant de coder
 `CLAUDE.md` (racine), `docs/v2/SOCLE-VISA.md`, `docs/v2/CAHIER-TECHNIQUE.md`, `docs/v2/BRIEF-DESIGN.md`. La 1.4 est dans `archives/v1.4.0/`.
-Le tableau des couleurs du brief est antérieur au choix jaune et bleu : le code fait foi.
+Pour les couleurs, le code fait foi (jaune et bleu, sans violet).
 
 ## Prompt à donner au nouveau compte
 
@@ -52,7 +52,7 @@ But : que les agents fassent leur travail plus vite et avec moins d'erreurs, san
 
 Commence par lire deniz-app/docs/v2/REPRISE.md, puis les documents qu'il cite. Il liste ce qui existe déjà : vérifie dans le code avant de proposer une fonction.
 
-Étape 1, audit, sans rien modifier. Lance l'application avec des données fictives et joue les gestes réels en admin et en agent : nouveau client, procédure, versement, reçu, devis, règlement fournisseur, clôture de caisse, sauvegarde et restauration. Cherche les bugs, les pertes de données possibles, les erreurs de calcul, les failles de sécurité (mots de passe des clients, HTTP sur le réseau, droits des agents), les lenteurs avec 1 000 clients et les clics inutiles. Donne-moi une liste classée par gravité, avec pour chaque point la preuve, l'effet pour l'agence et l'effort. Attends mon choix.
+Étape 1, audit, sans rien modifier. Lance l'application avec des données fictives et joue les gestes réels en admin et en agent : nouveau client, procédure, versement, reçu, devis, règlement fournisseur, clôture de caisse, sauvegarde et restauration. Cherche les bugs, les pertes de données possibles, les erreurs de calcul, les failles de sécurité (mots de passe email des clients enregistrés en clair et exportés en Excel, HTTP sur le réseau, droits des agents), les lenteurs avec 1 000 clients et les clics inutiles. Donne-moi une liste classée par gravité, avec pour chaque point la preuve, l'effet pour l'agence et l'effort. Attends mon choix.
 
 Étape 2, version 2.0.1 : les corrections que j'ai validées, et rien d'autre.
 
