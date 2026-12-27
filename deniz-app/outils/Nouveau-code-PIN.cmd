@@ -1,13 +1,13 @@
 /* 2>nul & @echo off & cls
 setlocal DisableDelayedExpansion
-title Nouveau code PIN administrateur
+title Nouveaux codes PIN
 rem A lancer sur le PC principal de l'agence, application quittee.
 rem Ce fichier est a la fois un script Windows (en haut) et un script Node (en bas),
 rem execute par l'application installee : rien d'autre a installer.
 
 echo.
-echo   Deniz Voyages Gestion : nouveau code PIN pour un administrateur
-echo   ----------------------------------------------------------------
+echo   Deniz Voyages Gestion : nouveaux codes PIN
+echo   ------------------------------------------
 echo.
 
 tasklist /FI "IMAGENAME eq Deniz Voyages Gestion.exe" 2>nul | find /I "Deniz Voyages" >nul
@@ -34,6 +34,7 @@ goto fin
 :trouve
 set "ELECTRON_RUN_AS_NODE=1"
 set "DENIZ_SORTIE=%TEMP%\deniz-pin-%RANDOM%%RANDOM%.txt"
+:liste
 set "DENIZ_ACTION=liste"
 start "" /wait "%EXE%" "%~f0"
 if not exist "%DENIZ_SORTIE%" goto rate
@@ -44,7 +45,8 @@ del "%DENIZ_SORTIE%" >nul 2>&1
 
 echo.
 set "DENIZ_CHOIX="
-set /p "DENIZ_CHOIX=  Numero du compte : "
+set /p "DENIZ_CHOIX=  Numero du compte (Entree seule pour terminer) : "
+if not defined DENIZ_CHOIX goto termine
 set "DENIZ_PIN="
 set /p "DENIZ_PIN=  Nouveau code PIN (4 a 8 chiffres) : "
 set "DENIZ_PIN2="
@@ -54,7 +56,13 @@ set "DENIZ_ACTION=changer"
 start "" /wait "%EXE%" "%~f0"
 if not exist "%DENIZ_SORTIE%" goto rate
 type "%DENIZ_SORTIE%"
-goto menage
+del "%DENIZ_SORTIE%" >nul 2>&1
+echo.
+goto liste
+
+:termine
+echo   Termine. Rouvrez l'application et connectez-vous avec les nouveaux codes.
+goto fin
 
 :rate
 echo   L'application n'a pas repondu. Rouvrez-la pour voir si le code a change.
@@ -87,19 +95,19 @@ try {
 
   const texte = fs.readFileSync(fichier, 'utf8');
   const db = JSON.parse(texte.replace(/^\uFEFF/, ''));
-  const admins = db.users.filter((u) => (u.role === 'admin' || u.admin) && u.actif !== false);
-  if (!admins.length) arret('Aucun compte administrateur actif.');
+  const comptes = db.users.filter((u) => u.actif !== false);
+  if (!comptes.length) arret('Aucun compte actif.');
   // Format inattendu (version plus recente) : ne rien ecrire.
-  if (admins.some((u) => !/^[0-9a-f]{32}$/.test(u.salt) || !/^[0-9a-f]{64}$/.test(u.pinHash))) arret('Cette version range les codes autrement. Rien n\'a ete modifie.');
+  if (comptes.some((u) => !/^[0-9a-f]{32}$/.test(u.salt) || !/^[0-9a-f]{64}$/.test(u.pinHash))) arret('Cette version range les codes autrement. Rien n\'a ete modifie.');
 
   if (process.env.DENIZ_ACTION === 'liste') {
-    dire('Comptes administrateurs :');
+    dire('Comptes :');
     // La console Windows n'affiche pas bien les accents.
-    admins.forEach((u, i) => dire(`  ${i + 1}. ${String(u.nom).normalize('NFD').replace(/[^\x20-\x7e]/g, '')}`));
+    comptes.forEach((u, i) => dire(`  ${i + 1}. ${String(u.nom).normalize('NFD').replace(/[^\x20-\x7e]/g, '')}${u.role === 'admin' || u.admin ? ' (administrateur)' : ''}`));
   } else if (process.env.DENIZ_ACTION === 'changer') {
     const choix = String(process.env.DENIZ_CHOIX || '').trim();
     const pin = String(process.env.DENIZ_PIN || '').trim();
-    const user = /^\d{1,3}$/.test(choix) ? admins[Number(choix) - 1] : null;
+    const user = /^\d{1,3}$/.test(choix) ? comptes[Number(choix) - 1] : null;
     if (!user) arret('Ce numero n\'est pas dans la liste. Rien n\'a ete modifie.');
     if (!/^\d{4,8}$/.test(pin)) arret('Le code doit contenir de 4 a 8 chiffres. Rien n\'a ete modifie.');
     if (pin !== String(process.env.DENIZ_PIN2 || '').trim()) arret('Les deux codes sont differents. Rien n\'a ete modifie.');
@@ -123,7 +131,7 @@ try {
     try { fs.writeFileSync(fd, JSON.stringify(db)); fs.fsyncSync(fd); } finally { fs.closeSync(fd); }
     JSON.parse(fs.readFileSync(temp, 'utf8'));
     fs.renameSync(temp, fichier);
-    dire('Code change. Rouvrez l\'application et connectez-vous avec le nouveau code.');
+    dire('Code change pour ce compte.');
     dire('Copie des donnees d\'avant :');
     dire(copie);
   }
